@@ -27536,3 +27536,24 @@ msgstr ""
 
 #~ msgid "Start the application"
 #~ msgstr "啟動應用程式"
+
+msgid "Hole enlargement cut"
+msgstr "孔徑擴大切割體"
+
+msgid "Hole enlargement"
+msgstr "孔徑擴大"
+
+msgid "Current diameter"
+msgstr "目前直徑"
+
+msgid "Target diameter:"
+msgstr "目標直徑："
+
+msgid "Add negative cylinder"
+msgstr "新增負圓柱"
+
+msgid "Target diameter must be larger than the current diameter."
+msgstr "目標直徑必須大於目前直徑。"
+
+msgid "Target diameter must be a number or an addition like 20+10."
+msgstr "目標直徑必須是數字，或類似 20+10 的加法表示式。"
