@@ -30829,3 +30829,57 @@ msgstr "目标直径必须大于当前直径。"
 
 msgid "Target diameter must be a number or an addition like 20+10."
 msgstr "目标直径必须是数字，或类似 20+10 的加法表达式。"
+
+msgid "Hole enlarge / fill"
+msgstr "孔扩大/填补"
+
+msgid "Depth:"
+msgstr "深度："
+
+msgid "Tip: Select an edge as Selection 2 to set depth automatically."
+msgstr "提示：选择一条边作为“选择 2”以自动设置深度。"
+
+msgid "Apply hole enlargement"
+msgstr "应用孔径扩大"
+
+msgid "Apply hole fill"
+msgstr "应用孔填补"
+
+msgid "Target diameter must be a number or an expression like 20+10 or 20-5."
+msgstr "目标直径必须是数字，或类似 20+10 或 20-5 的表达式。"
+
+msgid "Target diameter must be larger than or equal to 0."
+msgstr "目标直径必须大于或等于 0。"
+
+msgid "Depth must be a number or an expression like 20+10 or 20-5."
+msgstr "深度必须是数字，或类似 20+10 或 20-5 的表达式。"
+
+msgid "Depth must be larger than or equal to 0."
+msgstr "深度必须大于或等于 0。"
+
+msgid "Target diameter is already equal to the current diameter."
+msgstr "目标直径已等于当前直径。"
+
+msgid "Plane extrusion"
+msgstr "平面拉伸"
+
+msgid "Enable join overlap"
+msgstr "启用连接重叠"
+
+msgid "Depth > 0: along plane normal. Depth < 0: reverse direction."
+msgstr "深度 > 0：沿平面法线方向。深度 < 0：反向。"
+
+msgid "Join overlap: "
+msgstr "连接重叠："
+
+msgid " (internal only, not included in Depth)."
+msgstr "（仅用于内部连接，不计入深度）。"
+
+msgid "Apply plane extrusion"
+msgstr "应用平面拉伸"
+
+msgid "Depth must be a number or an expression like 10+2 or 10-2."
+msgstr "深度必须是数字，或类似 10+2 或 10-2 的表达式。"
+
+msgid "Depth cannot be 0."
+msgstr "深度不能为 0。"
