@@ -46,6 +46,15 @@ else ()
     set(_use_IPP "-DWITH_IPP=OFF")
 endif ()
 
+if (APPLE AND IS_CROSS_COMPILE)
+    # OpenCV 4.6 otherwise picks the host CPU's sources for its bundled libpng.
+    if (CMAKE_OSX_ARCHITECTURES STREQUAL "arm64")
+        list(APPEND _opencv_extra_args -DOPENCV_SKIP_SYSTEM_PROCESSOR_DETECTION=ON -DAARCH64=ON)
+    elseif (CMAKE_OSX_ARCHITECTURES STREQUAL "x86_64")
+        list(APPEND _opencv_extra_args -DOPENCV_SKIP_SYSTEM_PROCESSOR_DETECTION=ON -DX86_64=ON)
+    endif ()
+endif ()
+
 if (BINARY_DIR_REL)
     set(OpenCV_DIRECTORY_FLAG --directory ${BINARY_DIR_REL}/dep_OpenCV-prefix/src/dep_OpenCV)
 endif ()
