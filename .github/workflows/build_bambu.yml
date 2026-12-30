@@ -88,9 +88,12 @@ jobs:
       - name: Build slicer mac
         if: inputs.os == 'macos-15' || inputs.os == 'macos-26' || inputs.arch == 'universal'
         working-directory: ${{ github.workspace }}
+        env:
+          # Serial compilation of both slices on Intel exceeds the six-hour job limit.
+          CMAKE_BUILD_PARALLEL_LEVEL: ${{ inputs.arch == 'universal' && '3' || '1' }}
         run: |
           brew install automake texinfo
-          ./BuildMac.sh -s -x -a universal -t 10.15 -1
+          ./BuildMac.sh -s -x -a universal -t 10.15
 
       - name: pack mac app
         if: github.ref != 'refs/heads/main' && inputs.arch != 'universal' && (inputs.os == 'macos-15-intel' || inputs.os == 'macos-15' || inputs.os == 'macos-26')
