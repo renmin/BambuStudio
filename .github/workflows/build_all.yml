@@ -31,6 +31,10 @@ on:
             description: 'Only build dependencies (bypasses caching)'
             type: boolean
             default: false
+        desktop-only:
+            description: 'Build only Windows x64 and universal macOS packages'
+            type: boolean
+            default: false
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
@@ -39,6 +43,7 @@ concurrency:
 jobs:
   build_all:
     name: Build All
+    if: ${{ !inputs.desktop-only }}
     strategy:
       fail-fast: false
       matrix:
@@ -58,8 +63,22 @@ jobs:
           - os: macos-26
             arch: arm64
     uses: ./.github/workflows/build_check_cache.yml
-    with:
+    with: &build-inputs
       os: ${{ matrix.os }}
       arch: ${{ matrix.arch }}
       build-deps-only: ${{ inputs.build-deps-only || false }}
+    secrets: inherit
+
+  desktop:
+    name: Desktop packages
+    if: inputs.desktop-only
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+          - os: macos-26
+            arch: universal
+    uses: ./.github/workflows/build_check_cache.yml
+    with: *build-inputs
     secrets: inherit

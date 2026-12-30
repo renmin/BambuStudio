@@ -101,9 +101,19 @@ jobs:
           ./BuildMac.sh -s -x -a universal -t 10.15 -1
 
       - name: pack mac app
-        if: github.ref != 'refs/heads/main' && (inputs.os == 'macos-15-intel' || inputs.os == 'macos-15' || inputs.os == 'macos-26')
+        if: github.ref != 'refs/heads/main' && inputs.arch != 'universal' && (inputs.os == 'macos-15-intel' || inputs.os == 'macos-15' || inputs.os == 'macos-26')
         working-directory: ${{ github.workspace }}
         run: zip -r BambuStudio_Mac_${{inputs.arch}}_${{ env.ver }}.zip ${{ github.workspace }}/build
+
+      - name: Pack universal macOS application
+        if: inputs.arch == 'universal'
+        run: |
+          app=build/universal/BambuStudio/BambuStudio.app
+          test -x "$app/Contents/MacOS/BambuStudio"
+          test -d "$app/Contents/Resources"
+          lipo -verify_arch arm64 "$app/Contents/MacOS/BambuStudio"
+          lipo -verify_arch x86_64 "$app/Contents/MacOS/BambuStudio"
+          ditto -c -k --sequesterRsrc --keepParent "$app" "BambuStudio_Mac_universal_${{ env.ver }}.zip"
 
       - name: Upload artifacts mac
         if: inputs.os == 'macos-15-intel' || inputs.os == 'macos-15' || inputs.os == 'macos-26'
