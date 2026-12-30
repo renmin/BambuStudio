@@ -31,19 +31,20 @@ on:
             description: 'Only build dependencies (bypasses caching)'
             type: boolean
             default: false
-        desktop-only:
-            description: 'Build only Windows x64 and universal macOS packages'
-            type: boolean
-            default: false
+        target:
+            description: 'Build all platforms, both desktop packages, or a single desktop package'
+            type: choice
+            options: [all, desktop, windows-x64, macos-universal]
+            default: all
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}-${{ inputs.target || 'all' }}
   cancel-in-progress: true
 
 jobs:
   build_all:
     name: Build All
-    if: ${{ !inputs.desktop-only }}
+    if: ${{ !inputs.target || inputs.target == 'all' }}
     strategy:
       fail-fast: false
       matrix:
@@ -63,22 +64,27 @@ jobs:
           - os: macos-26
             arch: arm64
     uses: ./.github/workflows/build_check_cache.yml
-    with: &build-inputs
+    with:
       os: ${{ matrix.os }}
       arch: ${{ matrix.arch }}
       build-deps-only: ${{ inputs.build-deps-only || false }}
     secrets: inherit
 
-  desktop:
-    name: Desktop packages
-    if: inputs.desktop-only
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - os: windows-latest
-          - os: macos-26
-            arch: universal
+  desktop_windows:
+    name: Windows x64
+    if: inputs.target == 'desktop' || inputs.target == 'windows-x64'
     uses: ./.github/workflows/build_check_cache.yml
-    with: *build-inputs
+    with:
+      os: windows-latest
+      build-deps-only: ${{ inputs.build-deps-only }}
+    secrets: inherit
+
+  desktop_macos:
+    name: macOS universal
+    if: inputs.target == 'desktop' || inputs.target == 'macos-universal'
+    uses: ./.github/workflows/build_check_cache.yml
+    with:
+      os: macos-26
+      arch: universal
+      build-deps-only: ${{ inputs.build-deps-only }}
     secrets: inherit
