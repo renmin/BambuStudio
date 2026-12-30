@@ -79,14 +79,14 @@ jobs:
         run: bash .github/scripts/setup-macos-cmake.sh
 
       - name: Build slicer mac
-        if: inputs.os == 'macos-15-intel'
+        if: inputs.os == 'macos-15-intel' && inputs.arch != 'universal'
         working-directory: ${{ github.workspace }}
         run: |
           brew install automake texinfo
           ./BuildMac.sh -s -x -a x86_64 -t 10.15 -1
 
       - name: Build slicer mac
-        if: inputs.os == 'macos-15' || inputs.os == 'macos-26'
+        if: inputs.os == 'macos-15' || inputs.os == 'macos-26' || inputs.arch == 'universal'
         working-directory: ${{ github.workspace }}
         run: |
           brew install automake texinfo

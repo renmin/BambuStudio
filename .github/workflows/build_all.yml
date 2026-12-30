@@ -84,7 +84,7 @@ jobs:
     if: inputs.target == 'desktop' || inputs.target == 'macos-universal'
     uses: ./.github/workflows/build_check_cache.yml
     with:
-      os: macos-26
+      os: macos-15-intel
       arch: universal
       build-deps-only: ${{ inputs.build-deps-only }}
     secrets: inherit
