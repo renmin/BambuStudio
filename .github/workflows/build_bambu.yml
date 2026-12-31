@@ -106,8 +106,8 @@ jobs:
           app=build/universal/BambuStudio/BambuStudio.app
           test -x "$app/Contents/MacOS/BambuStudio"
           test -d "$app/Contents/Resources"
-          lipo -verify_arch arm64 "$app/Contents/MacOS/BambuStudio"
-          lipo -verify_arch x86_64 "$app/Contents/MacOS/BambuStudio"
+          lipo "$app/Contents/MacOS/BambuStudio" -verify_arch arm64
+          lipo "$app/Contents/MacOS/BambuStudio" -verify_arch x86_64
           ditto -c -k --sequesterRsrc --keepParent "$app" "BambuStudio_Mac_universal_${{ env.ver }}.zip"
 
       - name: Upload artifacts mac
